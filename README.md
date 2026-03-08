@@ -1,36 +1,188 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# StackReport Frontend
 
-## Getting Started
+A modern marketing metrics dashboard built with Next.js 16, React 19, shadcn/ui, and Tailwind CSS 4.
 
-First, run the development server:
+## 🚀 Features
+
+- **Multi-Platform Analytics** - Unified view of Meta and TikTok ad campaigns
+- **Real-Time Dashboard** - KPIs, charts, and performance metrics
+- **Campaign Management** - View, filter, and analyze campaign performance
+- **Account Connections** - OAuth integration for Meta and TikTok
+- **Creative Gallery** - Preview ad creatives with performance metrics
+- **Report Generation** - Export reports in PDF/CSV formats
+- **Team Management** - Role-based access control (Admin/Manager/Viewer)
+- **Responsive Design** - Mobile-first approach with adaptive layouts
+
+## 📦 Tech Stack
+
+| Technology | Purpose |
+|------------|---------|
+| Next.js 16 | React framework with App Router |
+| React 19 | UI library |
+| TypeScript | Type safety |
+| Tailwind CSS 4 | Utility-first styling |
+| shadcn/ui | Component library |
+| TanStack Query | Server state management |
+| Zustand | Client state management |
+| Recharts | Data visualization |
+| Axios | HTTP client |
+| React Hook Form + Zod | Form handling & validation |
+
+## 🛠️ Getting Started
+
+### Prerequisites
+
+- Node.js 18+
+- npm/yarn/pnpm
+- Backend API running at `http://localhost:8080`
+
+### Installation
 
 ```bash
+# Install dependencies
+npm install
+
+# Copy environment variables
+cp .env.example .env.local
+
+# Start development server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Environment Variables
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```env
+NEXT_PUBLIC_API_BASE_URL=http://localhost:8080/api/v1
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 📁 Project Structure
 
-## Learn More
+```
+frontend/
+├── app/                    # Next.js App Router
+│   ├── (auth)/            # Auth pages (login, register)
+│   ├── (dashboard)/       # Dashboard pages
+│   │   ├── dashboard/     # Main dashboard
+│   │   ├── campaigns/     # Campaigns list & detail
+│   │   ├── accounts/      # Ad accounts management
+│   │   ├── creatives/     # Creative gallery
+│   │   ├── reports/       # Report generation
+│   │   └── settings/      # User settings
+│   ├── layout.tsx         # Root layout with providers
+│   ├── error.tsx          # Global error boundary
+│   └── not-found.tsx      # 404 page
+├── components/
+│   ├── ui/                # shadcn/ui components
+│   ├── dashboard/         # Dashboard components
+│   └── providers/         # Context providers
+├── lib/
+│   ├── api/               # API service modules
+│   ├── hooks/             # Custom React hooks
+│   ├── stores/            # Zustand stores
+│   └── utils.ts           # Utility functions
+└── types/                 # TypeScript type definitions
+```
 
-To learn more about Next.js, take a look at the following resources:
+## 🎨 Component Library
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### shadcn/ui Components
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+All UI components are built with [shadcn/ui](https://ui.shadcn.com/) for accessibility and customization:
 
-## Deploy on Vercel
+- `Button`, `Input`, `Label` - Form elements
+- `Card` - Content containers
+- `Table` - Data display
+- `Dialog`, `AlertDialog`, `Sheet` - Overlays
+- `Tabs` - Navigation
+- `Select`, `DropdownMenu` - Selection
+- `Badge`, `Avatar` - Status indicators
+- `Skeleton` - Loading states
+- `Toast` (Sonner) - Notifications
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Custom Components
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| Component | Location | Description |
+|-----------|----------|-------------|
+| KPICard | `components/dashboard/` | Metric display cards |
+| PerformanceChart | `components/dashboard/` | Line/area charts |
+| PlatformComparison | `components/dashboard/` | Platform comparison charts |
+| DateRangePicker | `components/ui/` | Date selection |
+| GlobalFilters | `components/dashboard/` | Platform & date filters |
+
+## 🔄 State Management
+
+### Zustand Stores
+
+```typescript
+// Auth Store - User authentication
+useAuthStore: { user, token, login, logout }
+
+// UI Store - UI state
+useUIStore: { sidebarOpen, theme, toggleSidebar }
+
+// Filter Store - Dashboard filters
+useFilterStore: { dateRange, platform, selectedAccountId }
+```
+
+### TanStack Query Hooks
+
+```typescript
+// Metrics
+useDashboardSummary()
+useCampaigns()
+useCampaignDetails(id)
+
+// Accounts
+useAccounts()
+useAccount(id)
+useOAuthUrl()
+
+// Users
+useUsers()
+useProfile()
+useChangePassword()
+
+// Creatives
+useCreatives()
+
+// Reports
+useReports()
+useGenerateReport()
+```
+
+## 🔐 Authentication
+
+- JWT-based authentication with refresh tokens
+- Automatic token refresh on 401 responses
+- Protected routes with `AuthGuard` component
+- Role-based access control (RBAC)
+
+### User Roles
+
+| Role | Permissions |
+|------|-------------|
+| Admin | Full access, team management |
+| Manager | View + edit campaigns, accounts |
+| Viewer | Read-only access |
+
+## 📱 Responsive Design
+
+- Mobile-first approach
+- Collapsible sidebar on mobile
+- Responsive data tables
+- Touch-friendly interactions
+- Optimized charts for small screens
+
+## 🧪 Scripts
+
+```bash
+npm run dev      # Development server
+npm run build    # Production build
+npm run start    # Production server
+npm run lint     # ESLint check
+npm run typecheck # TypeScript check
+```
+
+## 📝 License
+
+MIT
